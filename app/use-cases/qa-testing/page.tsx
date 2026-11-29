@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageLayout from "@/components/PageLayout";
 import FAQ from "@/components/FAQ";
+import { signupUrl } from "@/lib/signup";
 
 export const metadata: Metadata = {
   title: "QA Testing Tool — Visual Bug Capture for QA Engineers",
@@ -167,7 +168,7 @@ export default function QATestingPage() {
             team's Kanban board.
           </p>
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl("/use-cases/qa-testing", "hero")}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-xl hover:shadow-white/15 active:scale-95"
           >
             Get started for free →
@@ -373,7 +374,7 @@ export default function QATestingPage() {
                 Start for free — no credit card required.
               </p>
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl("/use-cases/qa-testing", "footer-cta")}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-2xl hover:shadow-white/15 active:scale-95"
               >
                 Get started for free →

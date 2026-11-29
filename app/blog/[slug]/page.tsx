@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
-import { posts, getPost, type ContentBlock } from "@/lib/blog";
+import { posts, getPost, type ContentBlock, type PostCTA } from "@/lib/blog";
+import { signupUrl } from "@/lib/signup";
 import ShareButtons from "@/components/ShareButtons";
 import ReadingProgress from "@/components/ReadingProgress";
 import InlineText, { plainText } from "@/components/InlineText";
@@ -22,14 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `https://annoture.com/blog/${slug}`;
   const ogImage = `https://annoture.com/blog/${slug}/opengraph-image`;
   const title = post.seoTitle ?? post.title;
+  const description = post.seoDescription ?? post.excerpt;
   return {
     title,
-    description: post.excerpt,
+    description,
     robots: { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title,
-      description: post.excerpt,
+      description,
       type: "article",
       publishedTime: toIsoDate(post.date),
       modifiedTime: toIsoDate(post.updated ?? post.date),
@@ -148,18 +150,24 @@ function categoryClass(cat: string) {
   return categoryColors[cat] ?? "bg-white/10 text-white/60 border-white/10";
 }
 
-function InlineCTA() {
+const DEFAULT_CTA: PostCTA = {
+  heading: "Capturing bugs manually?",
+  body: "One click captures the screenshot, URL, browser, OS, and DOM element automatically.",
+  button: "Try Annoture",
+};
+
+function InlineCTA({ slug, cta = DEFAULT_CTA }: { slug: string; cta?: PostCTA }) {
   return (
     <div className="my-10 px-6 py-5 rounded-xl bg-white/3 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
-        <p className="text-sm font-semibold text-white mb-1">Capturing bugs manually?</p>
-        <p className="text-sm text-white/45">One click captures the screenshot, URL, browser, OS, and DOM element automatically.</p>
+        <p className="text-sm font-semibold text-white mb-1">{cta.heading}</p>
+        <p className="text-sm text-white/45">{cta.body}</p>
       </div>
       <a
-        href="https://app.annoture.com/register"
+        href={signupUrl(`/blog/${slug}`, "inline")}
         className="shrink-0 px-4 py-2 rounded-lg bg-violet-500 text-white text-sm font-semibold hover:bg-violet-400 transition-colors whitespace-nowrap"
       >
-        Try Annoture →
+        {cta.button} →
       </a>
     </div>
   );
@@ -269,7 +277,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.content.map((block, i) => (
             <React.Fragment key={i}>
               {renderBlock(block, i)}
-              {i === midpoint && <InlineCTA />}
+              {i === midpoint && <InlineCTA slug={post.slug} cta={post.cta} />}
             </React.Fragment>
           ))}
           {post.faqs && post.faqs.length > 0 && (
@@ -303,7 +311,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl(`/blog/${post.slug}`, "footer-cta")}
                 className="px-6 py-3 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all duration-200 active:scale-95"
               >
                 Get started for free →

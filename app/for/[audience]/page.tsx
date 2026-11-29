@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import { audiences, getAudience } from "@/lib/audiences";
+import { signupUrl } from "@/lib/signup";
 
 type Props = { params: Promise<{ audience: string }> };
 
@@ -58,7 +59,7 @@ export default async function AudiencePage({ params }: Props) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://app.annoture.com/register"
+              href={signupUrl(`/for/${page.slug}`, "hero")}
               className="px-6 py-3 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all duration-200 active:scale-95"
             >
               Get started for free →
@@ -158,7 +159,7 @@ export default async function AudiencePage({ params }: Props) {
             <p className="text-white/50 mb-8 leading-relaxed">{page.ctaBody}</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl(`/for/${page.slug}`, "footer-cta")}
                 className="px-6 py-3 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all duration-200 active:scale-95"
               >
                 Get started for free →

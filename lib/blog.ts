@@ -13,11 +13,17 @@ export type ContentBlock =
 
 export type FAQItem = { question: string; answer: string };
 
+// Call to action shown mid-article, written to follow on from the post's topic.
+export type PostCTA = { heading: string; body: string; button: string };
+
 export type Post = {
   slug: string;
   title: string;
   // Optional <title>/meta title when it should differ from the on-page H1.
   seoTitle?: string;
+  // Optional meta description when the search snippet should differ from the
+  // excerpt shown on blog cards. Aim for 140-155 characters.
+  seoDescription?: string;
   excerpt: string;
   category: string;
   date: string;
@@ -27,11 +33,17 @@ export type Post = {
   author: string;
   content: ContentBlock[];
   faqs?: FAQItem[];
+  cta?: PostCTA;
 };
 
 export const posts: Post[] = [
   {
     slug: "why-bug-reports-slow-down-development",
+    cta: {
+      heading: "Stop the \"which browser were you on?\" back-and-forth",
+      body: "Annoture attaches the URL, browser, OS, viewport and a screenshot to every bug report automatically.",
+      button: "Try it free",
+    },
     title: "Why Your Bug Reports Are Slowing Down Your Development Team (And How to Fix It)",
     excerpt:
       "Most QA teams are unknowingly wasting hours every week to incomplete reports and back-and-forth clarification. Here's what's missing and how to fix it.",
@@ -179,6 +191,11 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-connect-annoture-with-github-and-jira",
+    cta: {
+      heading: "Send your first bug to GitHub or Jira",
+      body: "Sign up free, capture a bug in one click, and push it to your tracker with all the technical context attached.",
+      button: "Get started free",
+    },
     title: "How to Connect Annoture with GitHub and Jira (And Why Your Team Will Thank You)",
     excerpt:
       "Stop copying bug reports into GitHub Issues or Jira tickets by hand. Here's how Annoture's integrations eliminate that step entirely - and what that actually means for your team's speed.",
@@ -301,8 +318,15 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-prioritize-bugs-a-practical-framework-for-qa-teams",
+    cta: {
+      heading: "Put this framework on a board",
+      body: "Annoture sets Critical, High, Medium or Low severity on every capture, so triage starts the moment a bug is logged.",
+      button: "Start triaging free",
+    },
     title: "Bug Prioritization Framework: How QA Teams Decide What to Fix First",
-    seoTitle: "Bug Prioritization Framework for QA Teams",
+    seoTitle: "Bug Prioritization Framework + Free Triage Template",
+    seoDescription:
+      "Decide what to fix first: severity levels, a priority matrix, a scoring model and a copy-paste triage template your QA team and developers can agree on.",
     excerpt:
       "A practical bug prioritization framework: severity levels, a priority matrix, a simple scoring model, and a triage template your QA team and developers can agree on.",
     category: "QA Best Practices",
@@ -606,6 +630,11 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-run-qa-as-a-solo-developer-or-small-team",
+    cta: {
+      heading: "QA without a QA team",
+      body: "Click through your own site and capture bugs as you go. Annoture records the screenshot and technical details so you don't have to.",
+      button: "Try it free",
+    },
     title: "How to Run QA as a Solo Developer or Small Team",
     excerpt:
       "You don't need a dedicated QA department to ship software that works. Here's how small teams and solo developers can build a lightweight QA process that actually holds up.",
@@ -755,7 +784,15 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-get-clients-to-report-bugs-properly",
+    cta: {
+      heading: "Make the right report the easy report",
+      body: "Clients click the broken element and add a note. Annoture captures the URL, screenshot, browser and OS for them.",
+      button: "Set up client feedback",
+    },
     title: "How to Get Clients to Report Bugs Properly (Without Losing Your Mind)",
+    seoTitle: "How to Get Clients to Report Bugs Properly (Agency Guide)",
+    seoDescription:
+      "\"The website is broken\" isn't a bug report. How agencies get clients to send screenshots, URLs and clear steps, via onboarding, tooling and contracts.",
     excerpt:
       "\"The website is broken\" is not a bug report. Here's how agencies can train clients to send reports that are actually useful - and how to make the whole process almost effortless.",
     category: "Agencies",
@@ -942,7 +979,15 @@ export const posts: Post[] = [
   },
   {
     slug: "the-pre-launch-qa-checklist-every-team-needs",
+    cta: {
+      heading: "Log every issue from this checklist in one place",
+      body: "Capture bugs in one click as you work through each section, then track them to fixed on a shared Kanban board.",
+      button: "Start your launch board",
+    },
     title: "The Pre-Launch QA Checklist Every Team Needs (And Most Don't Have)",
+    seoTitle: "Pre-Launch QA Checklist: 10 Areas to Test Before Go-Live",
+    seoDescription:
+      "A website launch QA checklist covering critical paths, cross-browser, responsive, forms, emails, edge cases, performance, security and post-release checks.",
     excerpt:
       "Most launch bugs aren't surprising - they're predictable. Here's the checklist that catches them before your users do, whether you have a QA team or not.",
     category: "QA Best Practices",

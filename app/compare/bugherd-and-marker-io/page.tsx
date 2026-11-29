@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import { competitors } from "@/lib/competitors";
+import { signupUrl } from "@/lib/signup";
 
 export const metadata: Metadata = {
   title: "Annoture vs BugHerd vs Marker.io — Visual Bug Reporting Compared",
@@ -116,7 +117,7 @@ export default function ComparePage() {
             plan that never expires — 100 screenshots a month, on the house.
           </p>
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl("/compare/bugherd-and-marker-io", "hero")}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-xl hover:shadow-white/15 active:scale-95"
           >
             Try Annoture free →
@@ -321,7 +322,7 @@ export default function ComparePage() {
                 bugs in under a minute.
               </p>
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl("/compare/bugherd-and-marker-io", "footer-cta")}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-2xl hover:shadow-white/15 active:scale-95"
               >
                 Get started for free →

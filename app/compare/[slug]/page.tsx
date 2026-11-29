@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import InlineText, { plainText } from "@/components/InlineText";
 import { competitors, getCompetitor } from "@/lib/competitors";
+import { signupUrl } from "@/lib/signup";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -93,7 +94,7 @@ export default async function CompetitorAlternativePage({ params }: Props) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://app.annoture.com/register"
+              href={signupUrl(`/compare/${competitor.slug}`, "hero")}
               className="px-7 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all active:scale-95"
             >
               Try Annoture free →
@@ -270,7 +271,7 @@ export default async function CompetitorAlternativePage({ params }: Props) {
             No card and no trial countdown. Install the extension and capture your first bug in under a minute.
           </p>
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl(`/compare/${competitor.slug}`, "footer-cta")}
             className="inline-flex px-7 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all active:scale-95"
           >
             Get started for free →

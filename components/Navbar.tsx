@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { signupUrl } from "@/lib/signup";
 
 type DropdownItem = { label: string; href: string; desc: string };
 
@@ -77,6 +79,7 @@ function NavDropdown({
 }
 
 export default function Navbar() {
+  const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -165,7 +168,7 @@ export default function Navbar() {
             Log in
           </a>
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl(pathname, "nav")}
             className="text-sm font-medium px-4 py-2 rounded-lg bg-white text-[#0F0F0F] hover:bg-white/90 transition-all hover:shadow-lg hover:shadow-white/10 active:scale-95"
           >
             Get started for free
@@ -272,7 +275,7 @@ export default function Navbar() {
               Log in
             </a>
             <a
-              href="https://app.annoture.com/register"
+              href={signupUrl(pathname, "nav-mobile")}
               className="block text-sm font-medium px-4 py-2.5 rounded-lg bg-white text-[#0F0F0F] text-center"
               onClick={() => setMobileOpen(false)}
             >

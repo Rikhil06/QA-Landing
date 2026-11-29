@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageLayout from "@/components/PageLayout";
 import FAQ from "@/components/FAQ";
+import { signupUrl } from "@/lib/signup";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -317,7 +318,7 @@ export default function FeaturesPage() {
                 Every feature listed here is available now — free to start, no credit card required.
               </p>
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl("/features", "footer-cta")}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-2xl hover:shadow-white/15 active:scale-95"
               >
                 Get started for free →

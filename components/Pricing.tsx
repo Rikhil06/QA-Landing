@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { signupUrl } from "@/lib/signup";
 
 type Plan = {
   name: string;
@@ -30,7 +31,7 @@ const plans: Plan[] = [
     gradientBg: "from-emerald-500/5 to-teal-500/5",
     highlighted: false,
     cta: "Get started for free",
-    ctaUrl: "https://app.annoture.com/register",
+    ctaUrl: signupUrl("/", "pricing-free"),
     limits: {
       projects: "3 projects",
       members: "5 members",
@@ -52,7 +53,7 @@ const plans: Plan[] = [
     gradientBg: "from-blue-500/5 to-cyan-500/5",
     highlighted: false,
     cta: "Get started",
-    ctaUrl: "https://app.annoture.com/register",
+    ctaUrl: signupUrl("/", "pricing-starter"),
     limits: {
       projects: "5 projects",
       members: "10 members",
@@ -74,7 +75,7 @@ const plans: Plan[] = [
     highlighted: true,
     // badge: "Most popular",
     cta: "Get started",
-    ctaUrl: "https://app.annoture.com/register",
+    ctaUrl: signupUrl("/", "pricing-team"),
     limits: {
       projects: "Unlimited",
       members: "Unlimited",

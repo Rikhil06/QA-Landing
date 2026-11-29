@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { signupUrl } from "@/lib/signup";
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export default function Hero() {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center gap-4 mb-16">
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl("/", "hero")}
             className="group relative px-7 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all duration-200 hover:shadow-xl hover:shadow-white/15 active:scale-95"
           >
             Get started for free

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PageLayout from "@/components/PageLayout";
 import FAQ from "@/components/FAQ";
+import { signupUrl } from "@/lib/signup";
 
 export const metadata: Metadata = {
-  title: "Visual Bug Reporting Tool — Auto-capture Screenshots & Context",
+  title: "Visual Bug Reporting Tool That Captures Browser & OS",
   description:
-    "Annoture creates developer-ready bug reports automatically. URL, browser, OS, viewport, screenshot, and DOM element selector — all captured in one click, no manual work required.",
+    "Free Chrome extension that captures a screenshot, URL, browser, OS, screen size and DOM element with every bug report - in one click. No manual write-ups.",
   alternates: {
     canonical: "https://annoture.com/use-cases/bug-reporting",
   },
@@ -154,7 +155,7 @@ export default function BugReportingPage() {
             captured in one click, no manual write-up required.
           </p>
           <a
-            href="https://app.annoture.com/register"
+            href={signupUrl("/use-cases/bug-reporting", "hero")}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-xl hover:shadow-white/15 active:scale-95"
           >
             Get started for free →
@@ -380,7 +381,7 @@ export default function BugReportingPage() {
                 Give your team the context they need to ship fixes fast. Free to start, no credit card required.
               </p>
               <a
-                href="https://app.annoture.com/register"
+                href={signupUrl("/use-cases/bug-reporting", "footer-cta")}
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-[#0F0F0F] font-semibold text-sm hover:bg-white/90 transition-all hover:shadow-2xl hover:shadow-white/15 active:scale-95"
               >
                 Get started for free →
