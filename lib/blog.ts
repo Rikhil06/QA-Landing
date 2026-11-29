@@ -1234,6 +1234,287 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "how-qa-teams-organize-a-bug-backlog-and-retesting",
+    cta: {
+      heading: "A backlog that organizes itself",
+      body: "Every Annoture capture lands in Backlog with a severity, a screenshot and full technical context, ready to triage and retest.",
+      button: "Try it free",
+    },
+    title: "How QA Teams Organize a Bug Backlog (And Actually Get Retesting Done)",
+    seoTitle: "How QA Teams Organize a Bug Backlog and Retesting",
+    seoDescription: "A simple system for organizing a bug backlog: clear statuses, a weekly triage, a retest queue developers can't skip, and rules for closing old bugs.",
+    excerpt: "Most bug backlogs aren't a list of work - they're a graveyard. Here's how QA teams keep the backlog small, triaged and moving, and make sure every fix actually gets retested.",
+    category: "Team & Process",
+    date: "29 November 2026",
+    readTime: "7 min read",
+    author: "Annoture Team",
+    content: [
+      {
+        type: "p",
+        text: "Ask a QA team how many open bugs they have and you'll usually get a pause, then a guess. Ask how many of those have been fixed but never retested and the pause gets longer. That's not a people problem. It's what happens to any backlog without a few simple rules about how bugs come in, move through and leave.",
+      },
+      {
+        type: "p",
+        text: "This guide covers the system most well-run QA teams converge on: a small number of clear statuses, a short regular triage, a retest step that can't be skipped, and an honest policy for closing bugs nobody is going to fix.",
+      },
+      {
+        type: "h2",
+        text: "Why bug backlogs turn into graveyards",
+      },
+      {
+        type: "p",
+        text: "Backlogs rarely get messy all at once. They decay in a predictable way:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Bugs arrive from five places - Slack, email, client calls, testers, developers - and only some of them get logged properly",
+          "Reports are missing the URL, browser or steps, so they sit untouched because nobody can reproduce them",
+          "Nothing is ever closed without being fixed, so the list only grows",
+          "\"Fixed\" means \"a developer merged something\", not \"someone checked it works\"",
+          "Priority was set once, on the day the bug was filed, and never revisited",
+        ],
+      },
+      {
+        type: "p",
+        text: "Each of these is small on its own. Together they produce a backlog of 300 items where nobody trusts the list, so the team works from memory and Slack instead. The fix is to deal with each cause directly.",
+      },
+      {
+        type: "h2",
+        text: "Step 1: Get every bug into one place, with context",
+      },
+      {
+        type: "p",
+        text: "You can't organize a backlog that's spread across tools. Pick one board where every bug lives and make it the only official place. A bug mentioned in Slack doesn't exist until it's on the board.",
+      },
+      {
+        type: "p",
+        text: "Just as important is what each bug arrives with. A report that says \"checkout is broken\" will sit in the backlog forever because nobody can act on it. At minimum, every bug needs:",
+      },
+      {
+        type: "ul",
+        items: [
+          "The exact page URL",
+          "Browser, operating system and screen size",
+          "A screenshot of the broken state",
+          "What the person did, what they expected and what actually happened",
+          "A severity level",
+        ],
+      },
+      {
+        type: "p",
+        text: "If reporters have to type all of that by hand, they won't. This is the single biggest reason bugs stall: they're [missing the context a developer needs](/blog/why-bug-reports-slow-down-development) to start work. Tools that capture the technical details automatically remove the problem at the source.",
+      },
+      {
+        type: "h2",
+        text: "Step 2: Use a few statuses that mean one thing each",
+      },
+      {
+        type: "p",
+        text: "Many teams have too many statuses, and the result is that nobody agrees on what any of them mean. Four or five is enough for most teams, as long as each one has a clear rule for entering and leaving it.",
+      },
+      {
+        type: "table",
+        headers: [
+          "Status",
+          "What it means",
+          "Who moves it out",
+        ],
+        rows: [
+          [
+            "Backlog",
+            "Logged and triaged, not started",
+            "Developer, when they pick it up",
+          ],
+          [
+            "In Progress",
+            "A developer is actively working on it",
+            "Developer, when a fix is deployed to a test environment",
+          ],
+          [
+            "In Review",
+            "Fixed, waiting for QA to retest",
+            "QA, after retesting",
+          ],
+          [
+            "Done",
+            "Retested and confirmed fixed",
+            "Nobody - it's finished",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "The important rule is in the third row. A developer can move a bug to In Review, but only QA (or whoever reported it) can move it to Done. That one rule is what makes retesting happen, and we'll come back to it below.",
+      },
+      {
+        type: "p",
+        text: "Some teams add a \"Needs info\" status for bugs that can't be reproduced yet. That's fine, but give it a time limit. A bug that has needed info for two weeks should be closed, not left to rot.",
+      },
+      {
+        type: "h2",
+        text: "Step 3: Triage regularly, not when it gets bad",
+      },
+      {
+        type: "p",
+        text: "Triage is the short, regular review where new bugs get checked, given a priority and assigned. Teams that skip it end up doing one painful \"backlog cleanup\" a quarter instead of ten minutes a week.",
+      },
+      {
+        type: "p",
+        text: "A good triage session is short and has a fixed agenda:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Review every bug logged since the last session",
+          "Check each one is reproducible and has the context it needs - send it back if not",
+          "Set severity and priority",
+          "Assign an owner, or explicitly leave it unassigned in Backlog",
+          "Look at anything that's been In Progress or In Review for more than a week and ask why",
+        ],
+      },
+      {
+        type: "p",
+        text: "Severity describes how bad the bug is. Priority describes how soon you'll fix it. They're related but not the same, and keeping them separate is what makes triage fast. Our [bug prioritization framework](/blog/how-to-prioritize-bugs-a-practical-framework-for-qa-teams) goes into how to set both consistently.",
+      },
+      {
+        type: "callout",
+        text: "Anything critical - data loss, a security issue, a broken checkout or login - skips the queue entirely. It gets fixed now, not at the next triage.",
+      },
+      {
+        type: "h2",
+        text: "Step 4: Make retesting a step, not an afterthought",
+      },
+      {
+        type: "p",
+        text: "Retesting is where most backlogs quietly fail. A developer fixes a bug, marks it done and moves on. Nobody checks the fix in the browser where the bug was found. Two weeks later the client reports the same bug again, and now it looks like the team can't fix anything.",
+      },
+      {
+        type: "p",
+        text: "The answer is to treat retesting as its own stage on the board, with its own owner.",
+      },
+      {
+        type: "h3",
+        text: "Give retesting its own column",
+      },
+      {
+        type: "p",
+        text: "When a fix is deployed to a test or staging environment, the developer moves the bug to In Review rather than Done. That column becomes the QA team's retest queue. Anyone can see at a glance how many fixes are waiting to be checked.",
+      },
+      {
+        type: "h3",
+        text: "Retest against the original report",
+      },
+      {
+        type: "p",
+        text: "The person retesting should reproduce the original steps, on the same page, in the same browser and screen size the bug was reported in. This is why capturing the environment up front matters: if the original report says Safari on a 390px-wide screen, retesting in Chrome on a desktop proves nothing.",
+      },
+      {
+        type: "h3",
+        text: "Check the area around the fix",
+      },
+      {
+        type: "p",
+        text: "A fix can break something nearby. A quick check of the surrounding flow - the rest of the form, the next step in checkout, the same component on other pages - catches most regressions without needing a full test cycle.",
+      },
+      {
+        type: "h3",
+        text: "Reopen, don't duplicate",
+      },
+      {
+        type: "p",
+        text: "If the retest fails, move the original bug back to In Progress with a comment and a new screenshot showing what's still wrong. Don't file a new bug. Keeping the history in one place shows the developer exactly what was tried and why it didn't work.",
+      },
+      {
+        type: "h3",
+        text: "Batch retests by release",
+      },
+      {
+        type: "p",
+        text: "Most teams retest in two rhythms: critical fixes are checked as soon as they're deployed, and everything else is retested as a batch before each release. Pairing the batch retest with a [pre-launch QA checklist](/blog/the-pre-launch-qa-checklist-every-team-needs) means the release gets checked as a whole, not just bug by bug.",
+      },
+      {
+        type: "h2",
+        text: "Step 5: Close bugs you're never going to fix",
+      },
+      {
+        type: "p",
+        text: "This is the step teams resist most, and the one that makes the biggest difference to how usable the backlog feels. Some bugs will never be fixed: they're too minor, the feature is being replaced, or nobody can reproduce them. Leaving them open doesn't make them more likely to be fixed. It just hides the bugs that matter.",
+      },
+      {
+        type: "p",
+        text: "Agree on a simple policy and apply it at triage:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Can't reproduce after two attempts and no reply from the reporter in two weeks: close it",
+          "Low severity and untouched for 90 days: close it, with a note saying why",
+          "Duplicate of another bug: close it and link to the original",
+          "Belongs to a feature that's being rebuilt: close it and mention it in the rebuild ticket",
+        ],
+      },
+      {
+        type: "p",
+        text: "Closing a bug isn't the same as pretending it doesn't exist. If it really matters, someone will report it again - and next time it'll arrive with fresh context.",
+      },
+      {
+        type: "h2",
+        text: "Step 6: Watch a few numbers",
+      },
+      {
+        type: "p",
+        text: "You don't need a dashboard full of charts. Three numbers tell you whether the backlog is healthy:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Open bugs by severity - is the number of critical and high bugs going up or down?",
+          "Time in In Review - if fixes wait more than a few days to be retested, QA is the bottleneck",
+          "Reopen rate - if more than one in five retests fail, fixes are being rushed or reports aren't clear enough",
+        ],
+      },
+      {
+        type: "p",
+        text: "Check them at the start of each triage. If one of them is moving the wrong way, that's the agenda for the week.",
+      },
+      {
+        type: "h2",
+        text: "A backlog you can trust",
+      },
+      {
+        type: "p",
+        text: "A well-organized bug backlog isn't a perfect one. It's one where every item has the context to be worked on, every status means something, every fix gets checked and anything that won't be fixed is closed honestly. When the board reflects reality, the team stops working from memory and Slack - and that's when bugs start getting fixed faster.",
+      },
+      {
+        type: "p",
+        text: "If your team is still collecting bug reports by hand, start there. [Capturing the technical context automatically](/use-cases/bug-reporting) removes most of the reasons bugs stall before triage even begins.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do QA teams organize a bug backlog?",
+        answer: "Most QA teams keep every bug on one board with a small set of statuses - typically Backlog, In Progress, In Review and Done. New bugs are triaged regularly, given a severity and priority, and assigned an owner. Bugs that can't be reproduced or won't be fixed are closed, so the backlog only contains real, actionable work.",
+      },
+      {
+        question: "What is the retesting step in QA?",
+        answer: "Retesting is when QA checks that a bug marked as fixed is actually fixed. The tester repeats the original steps on the same page, browser and screen size the bug was reported in. If it passes, the bug moves to Done. If it fails, it's reopened with a comment and a new screenshot.",
+      },
+      {
+        question: "Who should move a bug to Done?",
+        answer: "Whoever retests it - usually QA or the person who reported the bug, not the developer who fixed it. Developers move fixed bugs to a review or retest column. Separating the two roles is what makes sure every fix is checked before it's closed.",
+      },
+      {
+        question: "How often should a bug backlog be triaged?",
+        answer: "Most teams triage new bugs once a week or once per sprint, in a session of 10 to 20 minutes. Critical issues like data loss, security problems or broken checkout or login skip triage and are handled immediately.",
+      },
+      {
+        question: "When should you close a bug without fixing it?",
+        answer: "Close bugs that can't be reproduced after a couple of attempts, low-severity bugs that have been untouched for around 90 days, duplicates, and bugs in features that are being replaced. Add a short note explaining why so the decision is clear if the bug comes up again.",
+      },
+    ],
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {
