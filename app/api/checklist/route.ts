@@ -1,6 +1,8 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
-import { CHECKLIST_URL, getPreLaunchChecklist } from "@/lib/checklist";
+import { CHECKLIST_PATH, CHECKLIST_URL, getPreLaunchChecklist } from "@/lib/checklist";
+import { renderChecklistEmail } from "@/lib/emails/checklist-email";
+import { signupUrl } from "@/lib/signup";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -30,28 +32,18 @@ export async function POST(req: Request) {
   const source = typeof body.source === "string" ? body.source.slice(0, 200) : "unknown";
 
   const from = `Annoture <${process.env.NOTIFY_EMAIL!}>`;
-  const sections = getPreLaunchChecklist();
-  const outline = sections.map((s, i) => `${i + 1}. ${s.title} (${s.items.length} checks)`).join("\n");
+  const { html, text } = renderChecklistEmail({
+    checklistUrl: CHECKLIST_URL,
+    signupHref: signupUrl(CHECKLIST_PATH, "checklist-email"),
+    sections: getPreLaunchChecklist().map((s) => ({ title: s.title, count: s.items.length })),
+  });
 
   const sent = await resend.emails.send({
     from,
     to: email,
     subject: "Your pre-launch QA checklist",
-    text: [
-      "Hi,",
-      "",
-      "Here's your pre-launch QA checklist:",
-      CHECKLIST_URL,
-      "",
-      "Open it on any device to tick items off as you go, or use the \"Print / save as PDF\" button to keep a copy.",
-      "",
-      "What it covers:",
-      outline,
-      "",
-      "When you find something while working through it, Annoture can capture the screenshot, URL, browser and OS in one click: https://annoture.com",
-      "",
-      "The Annoture team",
-    ].join("\n"),
+    html,
+    text,
   });
 
   if (sent.error) {
