@@ -63,6 +63,10 @@ const sections = [
             <strong className="text-white/70">Communications:</strong> messages you send us via the contact
             form.
           </li>
+          <li>
+            <strong className="text-white/70">Resource downloads:</strong> your email address when you request a
+            free resource (such as our pre-launch QA checklist), and whether you chose to receive updates.
+          </li>
         </ul>
       </>
     ),
@@ -80,6 +84,11 @@ const sections = [
           <li>Diagnose bugs and monitor service performance via error tracking.</li>
           <li>Analyse aggregate usage trends to improve the product (via analytics).</li>
           <li>Respond to support requests.</li>
+          <li>Send you free resources you request, such as checklists.</li>
+          <li>
+            Send occasional QA tips and product updates, only if you opt in. Every update includes an unsubscribe
+            link.
+          </li>
         </ul>
         <p className="mt-3">
           We do not sell your personal data to third parties or use it for advertising.
@@ -102,8 +111,9 @@ const sections = [
             prevention, and product improvement — where these don&apos;t override your rights.
           </li>
           <li>
-            <strong className="text-white/70">Consent:</strong> analytics cookies and non-essential tracking.
-            You can withdraw consent at any time via the cookie banner.
+            <strong className="text-white/70">Consent:</strong> analytics cookies and non-essential tracking,
+            and marketing emails you opt in to. You can withdraw consent at any time via the cookie banner or the
+            unsubscribe link in any email.
           </li>
           <li>
             <strong className="text-white/70">Legal obligation:</strong> where we are required to retain
@@ -145,9 +155,9 @@ const sections = [
             page.
           </li>
           <li>
-            <strong className="text-white/70">Resend</strong> — transactional email delivery (account
-            verification, password reset, and billing notifications). Email addresses are shared with Resend
-            solely to deliver these messages.
+            <strong className="text-white/70">Resend</strong> — email delivery (account verification, password
+            reset, billing notifications, resources you request and, if you opt in, product updates). Email
+            addresses are shared with Resend solely to deliver these messages and manage your subscription.
           </li>
           <li>
             <strong className="text-white/70">Sentry</strong> — error monitoring (collects anonymised error
@@ -257,7 +267,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      lastUpdated="28 June 2025"
+      lastUpdated="29 November 2026"
       intro="This Privacy Policy explains how Annoture collects, uses, and protects personal data when you use our website, web application, Chrome extension, and Firefox add-on. We take your privacy seriously and are committed to being transparent about our data practices."
       sections={sections}
     />

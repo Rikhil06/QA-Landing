@@ -4,6 +4,7 @@ import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import { posts, getPost, type ContentBlock, type PostCTA } from "@/lib/blog";
 import { signupUrl } from "@/lib/signup";
+import ChecklistDownload from "@/components/ChecklistDownload";
 import ShareButtons from "@/components/ShareButtons";
 import ReadingProgress from "@/components/ReadingProgress";
 import InlineText, { plainText } from "@/components/InlineText";
@@ -179,6 +180,8 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const midpoint = Math.floor(post.content.length / 2);
+  // The checklist download box sits just before the first heading, after the intro.
+  const firstHeading = post.content.findIndex((b) => b.type === "h2");
   const url = `https://annoture.com/blog/${post.slug}`;
 
   const articleJsonLd = {
@@ -276,6 +279,9 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
           {post.content.map((block, i) => (
             <React.Fragment key={i}>
+              {post.checklistDownload && i === firstHeading && (
+                <ChecklistDownload source={`/blog/${post.slug}`} />
+              )}
               {renderBlock(block, i)}
               {i === midpoint && <InlineCTA slug={post.slug} cta={post.cta} />}
             </React.Fragment>

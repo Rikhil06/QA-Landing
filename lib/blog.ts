@@ -34,6 +34,8 @@ export type Post = {
   content: ContentBlock[];
   faqs?: FAQItem[];
   cta?: PostCTA;
+  // Show the free pre-launch checklist download box after the intro.
+  checklistDownload?: boolean;
 };
 
 export const posts: Post[] = [
@@ -630,6 +632,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-run-qa-as-a-solo-developer-or-small-team",
+    checklistDownload: true,
     cta: {
       heading: "QA without a QA team",
       body: "Click through your own site and capture bugs as you go. Annoture records the screenshot and technical details so you don't have to.",
@@ -784,6 +787,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-to-get-clients-to-report-bugs-properly",
+    checklistDownload: true,
     cta: {
       heading: "Make the right report the easy report",
       body: "Clients click the broken element and add a note. Annoture captures the URL, screenshot, browser and OS for them.",
@@ -979,6 +983,7 @@ export const posts: Post[] = [
   },
   {
     slug: "the-pre-launch-qa-checklist-every-team-needs",
+    checklistDownload: true,
     cta: {
       heading: "Log every issue from this checklist in one place",
       body: "Capture bugs in one click as you work through each section, then track them to fixed on a shared Kanban board.",
@@ -1236,6 +1241,7 @@ export const posts: Post[] = [
   },
   {
     slug: "how-qa-teams-organize-a-bug-backlog-and-retesting",
+    checklistDownload: true,
     cta: {
       heading: "A backlog that organizes itself",
       body: "Every Annoture capture lands in Backlog with a severity, a screenshot and full technical context, ready to triage and retest.",

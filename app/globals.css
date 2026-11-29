@@ -208,3 +208,24 @@ body {
     linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
+
+/* Printable resources (e.g. /resources/pre-launch-qa-checklist).
+   Scoped with :has() so printing other pages is unaffected. */
+.print-only { display: none; }
+
+@media print {
+  body:has(.print-sheet) { background: #fff !important; color: #000 !important; }
+  body:has(.print-sheet) nav,
+  body:has(.print-sheet) header,
+  body:has(.print-sheet) footer,
+  body:has(.print-sheet) .print-hide,
+  body:has(.print-sheet) [role="dialog"],
+  body:has(.print-sheet) .fixed { display: none !important; }
+  body:has(.print-sheet) .print-only { display: block; }
+  body:has(.print-sheet) div,
+  body:has(.print-sheet) main { background: transparent !important; }
+  .print-sheet { padding-top: 0 !important; }
+  .print-sheet * { color: #000 !important; border-color: #ccc !important; box-shadow: none !important; }
+  .print-sheet label { padding: 4px 0 !important; border: 0 !important; }
+  .print-section { break-inside: avoid; }
+}
