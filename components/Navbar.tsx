@@ -30,6 +30,8 @@ const resourceLinks: DropdownItem[] = [
   { label: "Compare", href: "/compare/bugherd-and-marker-io", desc: "Annoture vs BugHerd vs Marker.io" },
   { label: "BugHerd alternative", href: "/compare/bugherd-alternative", desc: "Free plan, same visual capture" },
   { label: "Marker.io alternative", href: "/compare/marker-io-alternative", desc: "With a built-in bug board" },
+  { label: "Userback alternative", href: "/compare/userback-alternative", desc: "Jira and GitHub on the free plan" },
+  { label: "Jam alternative", href: "/compare/jam-alternative", desc: "Flat pricing for the whole team" },
 ];
 
 function NavDropdown({

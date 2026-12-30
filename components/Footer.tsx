@@ -20,6 +20,10 @@ const footerLinks = {
   "Use Cases": [
     { label: "QA Testing", href: "/use-cases/qa-testing" },
     { label: "Bug Reporting", href: "/use-cases/bug-reporting" },
+    { label: "BugHerd alternative", href: "/compare/bugherd-alternative" },
+    { label: "Marker.io alternative", href: "/compare/marker-io-alternative" },
+    { label: "Userback alternative", href: "/compare/userback-alternative" },
+    { label: "Jam alternative", href: "/compare/jam-alternative" },
   ],
   Company: [
     { label: "About", href: "/about" },
